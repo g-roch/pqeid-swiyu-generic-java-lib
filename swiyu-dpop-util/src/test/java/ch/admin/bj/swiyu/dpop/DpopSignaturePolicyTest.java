@@ -79,5 +79,17 @@ class DpopSignaturePolicyTest {
         assertThrows(DpopValidationException.class,
                 () -> DpopJwtValidator.validateSignature(jwt, key.toPublicJWK()));
     }
+
+    /** Contract phase: a valid proof with an earlier pure ML-DSA-44 key is refused. */
+    @Test
+    void mldsa44_rejectedAfterContract() throws Exception {
+        // Arrange
+        MLDSAKey key = new MLDSAKeyGenerator(JWSAlgorithm.ML_DSA_44).generate();
+        SignedJWT jwt = dpop(new MLDSASigner(key), JWSAlgorithm.ML_DSA_44, key.toPublicJWK());
+
+        // Act / Assert
+        assertThrows(DpopValidationException.class,
+                () -> DpopJwtValidator.validateSignature(jwt, key.toPublicJWK()));
+    }
 }
 

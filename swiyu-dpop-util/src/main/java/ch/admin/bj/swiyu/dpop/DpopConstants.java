@@ -23,8 +23,9 @@ public final class DpopConstants {
 
     /**
      * Supported algorithms for DPoP JWT signatures.
+     * PQEID: contract phase, only the hybrid composite (ML-DSA-44 removed).
      */
-    public static final List<String> SUPPORTED_ALGORITHMS = List.of("ML-DSA-44", "ML-DSA-65-ES256");
+    public static final List<String> SUPPORTED_ALGORITHMS = List.of("ML-DSA-65-ES256");
 
 
      /** The same policy, as nimbus algorithms (used by DpopJwtValidator.validateSignature). */

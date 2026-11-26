@@ -51,12 +51,21 @@ class SignatureVerifiersTest {
         return jws;
     }
 
+    /** Contract phase: the default policy refuses the earlier pure ML-DSA-44 keys. */
     @Test
-    void mldsa44_accepted_andVerifies() throws Exception {
+    void mldsa44_rejectedByDefaultPolicy() throws Exception {
+        MLDSAKey key = mldsa(ML_DSA_44);
+        assertThrows(JwtUtilException.class,
+                () -> SignatureVerifiers.forKey(key.toPublicJWK(), ML_DSA_44, POLICY));
+    }
+
+    /** The mechanism still supports ML-DSA-44 when a policy lists it explicitly. */
+    @Test
+    void mldsa44_verifiesWithExplicitPolicy() throws Exception {
         MLDSAKey key = mldsa(ML_DSA_44);
         JWSObject jws = signed(new MLDSASigner(key), ML_DSA_44);
 
-        JWSVerifier v = SignatureVerifiers.forKey(key.toPublicJWK(), ML_DSA_44, POLICY);
+        JWSVerifier v = SignatureVerifiers.forKey(key.toPublicJWK(), ML_DSA_44, Set.of(ML_DSA_44));
 
         assertInstanceOf(MLDSAVerifier.class, v);
         assertTrue(jws.verify(v));

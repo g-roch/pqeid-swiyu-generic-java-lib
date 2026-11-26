@@ -49,23 +49,26 @@ class JwtUtilPolicyTest {
         assertEquals("s", claims.get("sub"));
     }
 
+    /** Contract phase: the default policy refuses the earlier pure ML-DSA-44 keys. */
     @Test
-    void mldsa44Jwt_stillVerifiesWithDefaultPolicy() throws Exception {
+    void mldsa44Jwt_rejectedByDefaultPolicy() throws Exception {
         MLDSAKey key = new MLDSAKeyGenerator(ML_DSA_44).keyID("k2").generate();
         SignedJWT signed = jwt("k2", ML_DSA_44);
         signed.sign(new MLDSASigner(key));
 
-        assertEquals("s", JwtUtil.verifySignedJwt(signed, new JWKSet(key.toPublicJWK())).get("sub"));
+        assertThrows(JwtUtilException.class,
+                () -> JwtUtil.verifySignedJwt(signed, new JWKSet(key.toPublicJWK())));
     }
 
+    /** The mechanism still verifies ML-DSA-44 when a policy lists it explicitly. */
     @Test
-    void contractPolicy_rejectsMldsa44() throws Exception {
+    void mldsa44Jwt_verifiesWithExplicitPolicy() throws Exception {
         MLDSAKey key = new MLDSAKeyGenerator(ML_DSA_44).keyID("k3").generate();
         SignedJWT signed = jwt("k3", ML_DSA_44);
         signed.sign(new MLDSASigner(key));
 
-        assertThrows(JwtUtilException.class, () -> JwtUtil.verifySignedJwt(
-                signed, new JWKSet(key.toPublicJWK()), Set.of(ML_DSA_65_ES256)));
+        assertEquals("s", JwtUtil.verifySignedJwt(
+                signed, new JWKSet(key.toPublicJWK()), Set.of(ML_DSA_44)).get("sub"));
     }
 
 
