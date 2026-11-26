@@ -18,7 +18,7 @@ import java.util.Set;
  */
 public final class SignatureVerifiers {
 
-    /** Expand phase of the migration: ML-DSA-44 (current keys) and the hybrid composite. */
+    /** Expand phase of the migration: the hybrid composite, plus ML-DSA-44 (earlier keys). */
     public static final Set<JWSAlgorithm> MIGRATION_DEFAULT =
             Set.of(JWSAlgorithm.ML_DSA_44, JWSAlgorithm.ML_DSA_65_ES256);
 

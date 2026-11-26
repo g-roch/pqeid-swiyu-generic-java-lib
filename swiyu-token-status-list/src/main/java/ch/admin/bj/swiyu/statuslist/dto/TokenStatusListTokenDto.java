@@ -11,7 +11,7 @@ import lombok.Setter;
  * Example:
  * <p>
  * {
- *   "alg": "ML-DSA-44",
+ *   "alg": "ML-DSA-65-ES256",
  *   "kid": "12",
  *   "typ": "statuslist+jwt"
  * }
